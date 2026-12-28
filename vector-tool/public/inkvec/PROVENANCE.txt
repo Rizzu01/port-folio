@@ -1,0 +1,8 @@
+Inkvec Studio 0.3.2 single-threaded browser engine, redistributed without changes.
+Project: https://github.com/logolabs/inkvec/releases/tag/v0.3.2
+Rust source commit: c541d6f6a698e91430d971240ec27571383e907d
+Browser distribution: https://huggingface.co/spaces/logolabs/inkvec/tree/2dab002060e0087df6b31689798688ebd7020daa/studio/pkg
+SHA-256:
+a97963a262ed4d64bfa119e0ed4d9bdb51dfe90a5ad7ba3ab515ece089f74990  inkvec_studio_wasm.js
+91858c1f1f7f6eff3386c1856535b3e976b22c17b42e74347bd8f6023db10bce  inkvec_studio_wasm_bg.wasm
+License and upstream notices are included in this directory.

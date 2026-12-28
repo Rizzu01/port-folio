@@ -5,6 +5,8 @@ const siteUrl = "https://www.creativerizz.in";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1, changeFrequency: "weekly" as const },
+    { path: "/tools", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/tools/image-to-vector", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/work", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/ui-ux-design", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/graphic-design", priority: 0.8, changeFrequency: "monthly" as const },

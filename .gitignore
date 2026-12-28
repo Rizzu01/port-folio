@@ -23,3 +23,7 @@ pnpm-debug.log*
 # OS / editor
 .DS_Store
 *.swp
+
+# Generated vector workspace build and downloaded WASM
+/public/vector-runtime/
+/vector-tool/public/inkvec/inkvec_studio_wasm_bg.wasm
