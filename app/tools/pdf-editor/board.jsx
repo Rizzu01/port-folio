@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
-import { ChevronLeft, ChevronRight, Undo2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Undo2, Redo2 } from "lucide-react";
+import LinkBox from "./link";
 const modes = {
   edit: [
     "Text",
@@ -16,7 +17,7 @@ const modes = {
   form: ["Text field", "Checkbox"],
   sign: ["Draw", "Signature", "Text", "Image"],
 };
-export default function Board({ file, api, id, marks, change }) {
+export default function Board({ file, api, id, marks, change: commit }) {
   const [doc, setDoc] = useState(null),
     [page, go] = useState(1),
     [bg, show] = useState(null),
@@ -30,6 +31,56 @@ export default function Board({ file, api, id, marks, change }) {
     [target, pick] = useState(null);
   const ref = useRef(null),
     gesture = useRef(null);
+  const [link, edit] = useState(null);
+  const [past, history] = useState([]),
+    [future, redoStack] = useState([]);
+  useEffect(() => {
+    history([]);
+    redoStack([]);
+    edit(null);
+  }, [file]);
+  function change(next) {
+    history([...past.slice(-99), { marks, page }]);
+    redoStack([]);
+    commit(next);
+  }
+  function travel(forward) {
+    const stack = forward ? future : past;
+    if (!stack.length || link) return;
+    const step = stack.at(-1);
+    if (forward) {
+      history([...past, { marks, page: step.page }]);
+      redoStack(stack.slice(0, -1));
+    } else {
+      redoStack([...future, { marks, page: step.page }]);
+      history(stack.slice(0, -1));
+    }
+    gesture.current = null;
+    setDraft(null);
+    pick(null);
+    warn("");
+    go(step.page);
+    commit(step.marks);
+  }
+  useEffect(() => {
+    function keys(e) {
+      if (
+        link ||
+        !(e.ctrlKey || e.metaKey) ||
+        e.altKey ||
+        e.target.closest?.("input,textarea,select,[contenteditable]") ||
+        ref.current?.closest("fieldset")?.disabled
+      )
+        return;
+      const k = e.key.toLowerCase();
+      if (k === "z" || k === "y") {
+        e.preventDefault();
+        travel(k === "y" || e.shiftKey);
+      }
+    }
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  });
   useEffect(() => {
     let active = true,
       d;
@@ -102,7 +153,38 @@ export default function Board({ file, api, id, marks, change }) {
       ...(draft ? [draft] : []),
       ...(target ? [{ ...target, mode: "Box", color: "#ff9100" }] : []),
     ]);
-  }, [marks, page, draft, bg, api, target]);
+    if (mode === "Link") {
+      const ctx = c.getContext("2d"),
+        unit = c.width / ref.current.getBoundingClientRect().width;
+      const boxes = marks.filter(
+        (m) =>
+          m.mode === "Link" &&
+          m.page === page &&
+          m !== link?.original &&
+          m !== draft?.original,
+      );
+      if (link || draft) boxes.push(link || draft);
+      for (const box of boxes) {
+        const x = box.x * c.width,
+          y = box.y * c.height,
+          w = box.w * c.width,
+          h = box.h * c.height;
+        ctx.fillStyle = "#ff910022";
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = "#f18700";
+        ctx.lineWidth = 1.5 * unit;
+        ctx.setLineDash([5 * unit, 3 * unit]);
+        ctx.strokeRect(x, y, w, h);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#fff";
+        for (const a of [x, x + w])
+          for (const b of [y, y + h]) {
+            ctx.fillRect(a - 3 * unit, b - 3 * unit, 6 * unit, 6 * unit);
+            ctx.strokeRect(a - 3 * unit, b - 3 * unit, 6 * unit, 6 * unit);
+          }
+      }
+    }
+  }, [marks, page, draft, bg, api, target, mode, link]);
   function point(e) {
     const b = ref.current.getBoundingClientRect(),
       clamp = (n) => Math.max(0, Math.min(1, n));
@@ -116,7 +198,6 @@ export default function Board({ file, api, id, marks, change }) {
     "Signature",
     "Text field",
     "Checkbox",
-    "Link",
     "Replace",
   ].includes(mode);
   function begin(e) {
@@ -139,8 +220,40 @@ export default function Board({ file, api, id, marks, change }) {
       return warn(
         "Enter " + (id === "form" ? "a field name" : "text") + " first.",
       );
-    if (mode === "Link" && !/^https?:\/\/[^\s]+$/i.test(text))
-      return warn("Use a complete http or https address.");
+    if (mode === "Link") {
+      const b = ref.current.getBoundingClientRect();
+      for (const box of marks
+        .slice()
+        .reverse()
+        .filter((m) => m.mode === "Link" && m.page === page)) {
+        for (const a of [box.x, box.x + box.w])
+          for (const v of [box.y, box.y + box.h]) {
+            if (
+              Math.abs(a - x) * b.width < 8 &&
+              Math.abs(v - y) * b.height < 8
+            ) {
+              ref.current.setPointerCapture(e.pointerId);
+              gesture.current = {
+                ...box,
+                original: box,
+                x: a === box.x ? box.x + box.w : box.x,
+                y: v === box.y ? box.y + box.h : box.y,
+                path: [],
+              };
+              return;
+            }
+          }
+        if (
+          x >= box.x &&
+          x <= box.x + box.w &&
+          y >= box.y &&
+          y <= box.y + box.h
+        ) {
+          edit({ ...box, original: box });
+          return;
+        }
+      }
+    }
     if (mode === "Image" && !image) return warn("Choose an image first.");
     if (id === "form" && marks.some((m) => m.text === text))
       return warn("Use a different field name.");
@@ -155,7 +268,7 @@ export default function Board({ file, api, id, marks, change }) {
       image: mode === "Image" ? image : null,
       path: [[x, y]],
     };
-    if (["Signature", "Text", "Link"].includes(mode)) {
+    if (["Signature", "Text"].includes(mode)) {
       change([...marks, m]);
       return;
     }
@@ -188,6 +301,7 @@ export default function Board({ file, api, id, marks, change }) {
     setDraft(null);
     if (m.mode !== "Draw" && (next.w < 0.003 || next.h < 0.003))
       return warn("Drag a larger area on the page.");
+    if (mode === "Link") return edit(next);
     change([...marks, next]);
     if (id === "form") type("");
   }
@@ -211,10 +325,19 @@ export default function Board({ file, api, id, marks, change }) {
         ))}
         <button
           type="button"
-          disabled={!marks.length}
-          onClick={() => change(marks.slice(0, -1))}
+          disabled={!past.length}
+          onClick={() => travel(false)}
+          title="Undo (Ctrl/⌘ Z)"
         >
           <Undo2 size={15} /> Undo
+        </button>
+        <button
+          type="button"
+          title="Redo (Ctrl/⌘ Shift Z)"
+          disabled={!future.length}
+          onClick={() => travel(true)}
+        >
+          <Redo2 size={15} /> Redo
         </button>
       </div>
       <div className="toolbar">
@@ -263,7 +386,7 @@ export default function Board({ file, api, id, marks, change }) {
             }}
           />
         )}
-        {["Text", "Link", "Signature"].includes(mode) && (
+        {["Text", "Signature"].includes(mode) && (
           <label>
             Size {size}
             <input
@@ -289,9 +412,11 @@ export default function Board({ file, api, id, marks, change }) {
           ? "Click horizontal text to replace it on a white background. The export is flattened."
           : mode === "Draw"
             ? "Draw on the page with a finger, stylus or mouse."
-            : mode === "Signature" || mode === "Text" || mode === "Link"
-              ? "Enter a value, then click the page to place it."
-              : "Drag across the page to place " + mode.toLowerCase() + "."}
+            : mode === "Link"
+              ? "Drag to select a link area. Click a link to edit it or drag a corner to resize."
+              : mode === "Signature" || mode === "Text"
+                ? "Enter a value, then click the page to place it."
+                : "Drag across the page to place " + mode.toLowerCase() + "."}
       </p>
       {msg && <p role="alert">{msg}</p>}
       {doc && (
@@ -314,6 +439,26 @@ export default function Board({ file, api, id, marks, change }) {
             <ChevronRight />
           </button>
         </div>
+      )}
+      {link && doc && (
+        <LinkBox
+          mark={link}
+          total={doc.numPages}
+          canvas={ref.current}
+          close={() => edit(null)}
+          remove={() => {
+            if (link.original) change(marks.filter((m) => m !== link.original));
+            edit(null);
+          }}
+          save={(item) => {
+            change(
+              link.original
+                ? marks.map((m) => (m === link.original ? item : m))
+                : [...marks, item],
+            );
+            edit(null);
+          }}
+        />
       )}
       {bg ? (
         <canvas

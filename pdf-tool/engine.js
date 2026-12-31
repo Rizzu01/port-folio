@@ -1,7 +1,6 @@
 import {
   PDFDocument as PDF,
   PDFName as N,
-  PDFString,
   PDFHexString,
   PDFDict,
   degrees,
@@ -268,6 +267,7 @@ async function qpdf(bytes, id, o) {
 export function paint(c, marks) {
   const ctx = c.getContext("2d");
   for (const m of marks) {
+    if (m.mode === "Link") continue;
     const { mode, color, text, size } = m;
     const x = m.x * c.width,
       y = m.y * c.height,
@@ -303,17 +303,58 @@ export function paint(c, marks) {
         ctx.fillRect(x, y, w, h);
         ctx.fillStyle = color;
       }
-      if (mode === "Link") ctx.fillStyle = "#185fcc";
+
       if (mode === "Replace") ctx.fillText(text, x, y, w);
       else ctx.fillText(text, x, y);
     }
     ctx.restore();
   }
 }
+function attachLink(pdf, m, viewport) {
+  const page = pdf.getPage(m.page - 1);
+  const w = viewport?.width ?? page.getWidth(),
+    h = viewport?.height ?? page.getHeight();
+  const point = (x, y) =>
+    viewport ? viewport.convertToPdfPoint(x * w, y * h) : [x * w, (1 - y) * h];
+  const [a, b] = point(m.x, m.y),
+    [c, d] = point(m.x + m.w, m.y + m.h);
+  const annotation = {
+    Type: "Annot",
+    Subtype: "Link",
+    Rect: [Math.min(a, c), Math.min(b, d), Math.max(a, c), Math.max(b, d)],
+    Border: [0, 0, 0],
+  };
+  if (m.toPage) {
+    annotation.Dest = [pdf.getPage(m.toPage - 1).ref, "Fit"];
+  } else {
+    if (!/^(https?:\/\/|mailto:|tel:)/i.test(m.uri))
+      throw Error("Invalid link");
+    const hex = Array.from(new TextEncoder().encode(m.uri), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+    annotation.A = { S: "URI", URI: PDFHexString.of(hex) };
+  }
+  page.node.addAnnot(pdf.context.register(pdf.context.obj(annotation)));
+}
 async function visual(id, bytes, o, progress) {
   const d = await view(bytes),
     out = await PDF.create();
   const original = ["edit", "sign"].includes(id) ? await PDF.load(bytes) : null;
+  if (
+    id === "edit" &&
+    o.marks?.length &&
+    o.marks.every((m) => m.mode === "Link")
+  ) {
+    try {
+      for (const m of o.marks) {
+        const p = await d.getPage(m.page);
+        attachLink(original, m, p.getViewport({ scale: 1 }));
+      }
+      return pdf(await original.save());
+    } finally {
+      await d.destroy();
+    }
+  }
   let sheet;
   const count = id === "nup" ? +o.count : 1,
     cols = count === 9 ? 3 : 2,
@@ -394,28 +435,15 @@ async function visual(id, bytes, o, progress) {
           const layer = await out.embedPng(await read(await bitmap(c)));
           page.drawImage(layer, { width: w, height: h });
         } else page = await addImage(out, c, w, h);
-        for (const m of marks.filter((m) => m.mode === "Link")) {
-          const x = m.x * w,
-            y = h - m.y * h;
-          const link = out.context.obj({
-            Type: "Annot",
-            Subtype: "Link",
-            Rect: [
-              x,
-              y - (m.size * w) / 800,
-              x + (m.text.length * m.size * w) / 1400,
-              y,
-            ],
-            Border: [0, 0, 0],
-            A: { S: "URI", URI: PDFString.of(m.text) },
-          });
-          page.node.addAnnot(out.context.register(link));
-        }
       }
       p.cleanup();
     }
   } finally {
     await d.destroy();
+  }
+  // Resolve destinations after all output page references exist.
+  for (const mark of o.marks || []) {
+    if (mark.mode === "Link") attachLink(out, mark);
   }
   const data = await out.save();
   if (id === "compress" && data.length >= bytes.length)
