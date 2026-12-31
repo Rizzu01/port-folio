@@ -100,20 +100,25 @@ export default function Editor() {
   }
   async function readLogo(file?: File) {
     if (!file) return;
+    const svg = file.type === "image/svg+xml" || /\.svg$/i.test(file.name);
     if (
-      !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+      (!svg && !["image/jpeg", "image/png", "image/webp"].includes(file.type)) ||
       file.size > 5242880
     ) {
-      warn("Choose a PNG, JPG or WebP file up to 5 MB.");
+      warn("Choose a SVG, PNG, JPG or WebP file up to 5 MB.");
       return;
     }
     working(true);
     warn("");
-    const url = URL.createObjectURL(file);
+    // Decode SVG as an isolated image, including files with no OS MIME type.
+    const url = URL.createObjectURL(
+      svg ? file.slice(0, file.size, "image/svg+xml") : file,
+    );
     try {
       const img = new Image();
       img.src = url;
       await img.decode();
+      if (!img.naturalWidth || !img.naturalHeight) throw new Error("Empty logo");
       setLogo(img);
     } catch {
       warn("Couldn’t read this logo. Try a different image.");
@@ -208,7 +213,7 @@ export default function Editor() {
               <input
                 hidden
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/svg+xml,.svg,image/jpeg,image/png,image/webp"
                 ref={upload}
                 onChange={(e) => {
                   readLogo(e.target.files?.[0]);
@@ -228,7 +233,7 @@ export default function Editor() {
                   Remove
                 </button>
               ) : (
-                <small>PNG, JPG or WebP · 5 MB max</small>
+                <small>SVG, PNG, JPG or WebP · 5 MB max</small>
               )}
             </div>
             {field("business", "Business or full name", "Your studio", true)}
