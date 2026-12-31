@@ -282,6 +282,21 @@
   .pdfhub .pdfgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .pdfhub .pdfgrid a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    padding-right: 40px;
+    align-content: center;
+  }
+  .pdfhub .pdfgrid a:last-child:nth-child(odd) span {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .pdfhub .pdfgrid a:last-child:nth-child(odd) h3 {
+    margin: 0 0 5px;
+  }
   .pdfhub .pdfwork {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -318,11 +333,14 @@
     top: 17px;
   }
   .pdfhub h3 {
+    margin: 14px 0 6px;
     font-size: 16px;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
   .pdfhub .pdfgrid p {
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.4;
   }
   .pdfhub .pdfgrid a span {
     width: 39px;
@@ -337,6 +355,19 @@
 @media (max-width: 370px) {
   .pdfhub .pdfgrid {
     grid-template-columns: 1fr;
+  }
+  .pdfhub .pdfgrid a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    padding-right: 40px;
+  }
+  .pdfhub .pdfgrid a span {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .pdfhub .pdfgrid a h3 {
+    margin: 0 0 5px;
   }
 }
 .pdfhub .linkbox {

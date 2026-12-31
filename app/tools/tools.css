@@ -62,5 +62,61 @@ html[data-theme="dark"] .cr-tools-content{--cr-tool-card:#20211f;--cr-tool-ink:#
 .cr-vector-workspace>.cr-vector-hint{margin-top:16px}
 .dragging .cr-vector-viewport{outline:3px dashed #ff9100;outline-offset:-5px}
 @media(max-width:850px){.cr-vector-grid{grid-template-columns:minmax(0,1fr)}.cr-vector-viewport{height:44vh;min-height:310px}.cr-tools-content{padding-inline:6%;padding-bottom:70px}.cr-vector-settings{padding:18px}}
-@media(max-width:560px){.cr-vector-intro{flex-wrap:wrap;align-items:flex-start}.cr-vector-tabs button{padding:6px 7px;font-size:12px}.cr-vector-toolbar{padding:8px}.cr-tools-grid{grid-template-columns:minmax(0,260px)}}
+@media(max-width:560px){.cr-vector-intro{flex-wrap:wrap;align-items:flex-start}.cr-vector-tabs button{padding:6px 7px;font-size:12px}.cr-vector-toolbar{padding:8px}}
 @media(prefers-reduced-motion:reduce){.cr-tool-card{transition:none}}
+@media (max-width: 850px) {
+  .cr-tools-content:has(> .cr-tools-grid) {
+    padding: 32px 4.5% 48px;
+  }
+  .cr-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 3vw, 18px);
+    margin-top: 26px;
+  }
+  .cr-tool-card {
+    min-width: 0;
+    min-height: clamp(146px, 41vw, 210px);
+    padding: 24px 8px 16px;
+    gap: 14px;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .cr-tool-card .cr-vector-icon {
+    width: clamp(55px, 16vw, 84px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .cr-tool-card .cr-tool-arrow {
+    width: 17px;
+    height: 17px;
+    top: 12px;
+    right: 12px;
+  }
+  .cr-tool-card h2 {
+    font-size: clamp(14px, 3.85vw, 18px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .cr-tool-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    min-height: clamp(94px, 26vw, 128px);
+    padding: 16px 38px 16px 16px;
+    gap: 14px;
+  }
+  .cr-tool-card:last-child:nth-child(odd) .cr-tool-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    right: 16px;
+  }
+  .cr-tool-card:last-child:nth-child(odd) h2 {
+    text-align: left;
+  }
+}
+@media (max-width: 359px) {
+  .cr-tool-card:not(:last-child) h2 {
+    min-height: 2.5em;
+    display: grid;
+    align-content: center;
+  }
+}
