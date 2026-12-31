@@ -1,0 +1,391 @@
+.cr-tools-content.crconvert {
+  --stroke: 1px solid var(--cr-tool-line);
+  --card: var(--cr-tool-card);
+  --subtle: var(--cr-tool-subtle);
+  --orange: var(--cr-tool-accent);
+  --hint: color-mix(in srgb, var(--cr-tool-ink) 68%, var(--card));
+  max-width: 1380px;
+  padding: 48px 7% 110px;
+}
+.crconvert .cr-tools-heading h1 {
+  font-size: clamp(42px, 5.6vw, 80px);
+  margin-bottom: 12px;
+}
+.crconvert .cr-tools-heading p,
+.crconvert p,
+.crconvert small {
+  color: var(--hint);
+  font:
+    400 14px/1.5 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+}
+.crconvert small {
+  font-size: 13px;
+}
+.crconvert h2,
+.crconvert h3 {
+  font:
+    700 25px/1.25 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+  color: inherit;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.crconvert button,
+.crconvert select,
+.crconvert input,
+.crconvert .cattitle label {
+  background: var(--card);
+  color: inherit;
+  border: var(--stroke);
+  padding: 10px 14px;
+  border-radius: 11px;
+  font:
+    600 14px/1.35 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+  min-width: 0;
+  max-width: 100%;
+}
+.crconvert button,
+.crconvert select {
+  cursor: pointer;
+}
+.crconvert button,
+.crconvert .dropzone small,
+.crconvert .pairs,
+.crconvert .convertbar,
+.crconvert .jobline,
+.crconvert .target,
+.crconvert .jobstate,
+.crconvert .jobstate a,
+.crconvert .end small,
+.crconvert .cattitle,
+.crconvert h3,
+.crconvert article div,
+.crconvert .pairpicker,
+.crconvert .cattitle label,
+.crconvert fieldset,
+.crconvert fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.crconvert button {
+  justify-content: center;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.crconvert button:hover:enabled,
+.crconvert select:hover {
+  border-color: var(--orange);
+}
+.crconvert :is(button, select, input, a):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.crconvert button:disabled,
+.crconvert select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.crconvert button[aria-pressed="true"] {
+  color: var(--card);
+  background: var(--cr-tool-ink);
+}
+.crconvert button.primary {
+  border: 0;
+  background: var(--orange);
+  color: #161616;
+  font-size: 15px;
+  border-radius: 40px;
+  padding: 15px 30px;
+  font-weight: 700;
+}
+.crconvert button.primary:enabled:hover {
+  background: #ffac3d;
+}
+.crconvert .convertbox {
+  background: var(--card);
+  border: var(--stroke);
+  border-radius: 24px;
+  margin-top: 34px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.crconvert .dropzone {
+  padding: 44px 15px;
+  border: 1.5px dashed #ff91007a;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #ff910009, #ff910003);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 9px;
+}
+.crconvert .convertbox.hover {
+  border-color: var(--orange);
+  background: var(--subtle);
+}
+.crconvert .dropzone p {
+  margin: 0;
+}
+.crconvert .dropzone .primary {
+  margin: 13px 0 6px;
+  min-width: 205px;
+}
+.crconvert .uploadsymbol,
+.crconvert .jobicon {
+  display: grid;
+  place-items: center;
+  background: #ff91001a;
+  color: #ea8500;
+  border-radius: 18px;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 10px;
+}
+.crconvert .pairs {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 22px 0 50px;
+}
+.crconvert .pairs button {
+  border-radius: 40px;
+  font-size: 12px;
+  padding: 9px 14px;
+}
+.crconvert .pairs svg,
+.crconvert .catalog h3 svg,
+.crconvert .end svg:not(button svg) {
+  color: var(--orange);
+}
+.crconvert .cattitle {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.crconvert .cattitle label {
+  width: 285px;
+  border-radius: 30px;
+  padding: 12px 16px;
+}
+.crconvert .cattitle input {
+  width: 100%;
+  border: none;
+  padding: 0;
+  outline: none;
+  font-weight: 400;
+}
+.crconvert .cattitle label:focus-within {
+  border-color: var(--orange);
+}
+.crconvert .catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.crconvert article {
+  padding: 22px;
+  border: var(--stroke);
+  background: var(--card);
+  border-radius: 17px;
+}
+.crconvert h3 {
+  font-size: 18px;
+  margin-bottom: 17px;
+}
+.crconvert article div {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.crconvert article button {
+  font-size: 12px;
+  padding: 6px 10px;
+  background: var(--subtle);
+  border-color: transparent;
+  border-radius: 7px;
+}
+.crconvert .pairpicker {
+  position: sticky;
+  bottom: 12px;
+  background: var(--card);
+  box-shadow: 0 6px 25px #0001;
+  border: var(--stroke);
+  padding: 14px 22px;
+  margin-top: 18px;
+  border-radius: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+.crconvert .pairpicker .primary {
+  margin-left: auto;
+  padding: 12px 21px;
+}
+.crconvert .convertbar {
+  padding: 9px 12px;
+  flex-wrap: wrap;
+}
+.crconvert .convertbar > :first-child {
+  margin-right: auto;
+}
+.crconvert .filejob {
+  border-top: var(--stroke);
+  padding: 21px 13px;
+}
+.crconvert .jobline {
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.crconvert .end {
+  border-top: var(--stroke);
+  padding-top: 19px;
+}
+.crconvert .filename {
+  flex: 1;
+  min-width: 0;
+}
+.crconvert .filename strong,
+.crconvert .filename small {
+  display: block;
+}
+.crconvert .jobicon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.crconvert .jobstate {
+  min-width: 165px;
+  justify-content: center;
+  font-size: 13px;
+}
+.crconvert .jobstate a {
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 32px;
+  background: #17aa6520;
+  color: color-mix(in srgb, #17aa65 60%, var(--cr-tool-ink));
+}
+.crconvert .jobline button {
+  padding: 10px;
+}
+.crconvert .filejob > small {
+  display: block;
+  padding-left: 60px;
+}
+.crconvert fieldset {
+  background: var(--subtle);
+  padding: 16px;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.crconvert fieldset label {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.crconvert input[type="range"] {
+  padding: 0;
+  accent-color: var(--orange);
+}
+.crconvert .failure {
+  color: #c34d25;
+  overflow-wrap: anywhere;
+}
+.crconvert .spin {
+  animation: crspin 1s linear infinite;
+}
+@keyframes crspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 920px) {
+  .crconvert .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .crconvert .jobline {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+  }
+  .crconvert .jobline > button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .crconvert .target {
+    grid-column: 1/3;
+  }
+  .crconvert .jobstate {
+    grid-column: 1/-1;
+    justify-content: flex-start;
+  }
+  .crconvert .filejob > small {
+    padding-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  .cr-tools-content.crconvert {
+    padding: 30px 4% 85px;
+  }
+  .crconvert .catalog {
+    grid-template-columns: 1fr;
+  }
+  .crconvert .cattitle label {
+    width: 100%;
+  }
+  .crconvert .pairpicker span {
+    display: none;
+  }
+  .crconvert .pairpicker .primary {
+    width: 100%;
+    margin: 0;
+  }
+  .crconvert .pairpicker {
+    padding: 10px;
+    bottom: 5px;
+  }
+  .crconvert .pairs {
+    gap: 6px;
+    margin-bottom: 35px;
+  }
+  .crconvert .pairs button {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .crconvert .convertbar {
+    padding-inline: 2px;
+  }
+  .crconvert .convertbar strong,
+  .crconvert .end small {
+    width: 100%;
+  }
+  .crconvert .dropzone h2 {
+    font-size: 22px;
+  }
+  .crconvert .dropzone {
+    padding: 32px 8px;
+  }
+  .crconvert .filejob {
+    padding: 15px 3px;
+  }
+  .crconvert .convertbar button,
+  .crconvert .convertbar select {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .crconvert .end .primary {
+    padding: 12px 24px;
+  }
+  .crconvert .convertbox {
+    padding: 9px;
+  }
+}

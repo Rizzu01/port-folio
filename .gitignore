@@ -30,3 +30,4 @@ pnpm-debug.log*
 
 /public/pdf-runtime/
 /public/image-runtime/
+/public/converter-runtime/

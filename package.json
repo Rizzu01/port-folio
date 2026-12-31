@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node image-tool/assets.mjs && npm run build:pdf && npm run build:vector && next dev",
-    "build": "node image-tool/assets.mjs && npm run build:pdf && npm run build:vector && next build",
+    "dev": "node converter/build.mjs && node image-tool/assets.mjs && npm run build:pdf && npm run build:vector && next dev",
+    "build": "node converter/build.mjs && node image-tool/assets.mjs && npm run build:pdf && npm run build:vector && next build",
     "start": "next start",
     "lint": "eslint",
     "build:vector": "node vector-tool/fetch-wasm.mjs && vite build --config vector-tool/vite.config.mjs",
@@ -12,6 +12,7 @@
     "build:pdf": "node pdf-tool/build.mjs"
   },
   "dependencies": {
+    "@ffmpeg/core": "0.13.0",
     "@mediapipe/face_detection": "0.4.1646425229",
     "@mediapipe/selfie_segmentation": "0.1.1675465747",
     "@neslinesli93/qpdf-wasm": "0.3.1",
@@ -20,13 +21,16 @@
     "docx": "9.23.0",
     "exceljs": "4.4.0",
     "fflate": "0.8.4",
+    "fonteditor-core": "2.6.3",
     "gifenc": "1.0.3",
     "gsap": "^3.13.0",
+    "heic-to": "1.6.7",
     "htmlparser2": "12.0.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",
     "mammoth": "1.13.1",
     "next": "15.5.25",
+    "papaparse": "5.7.2",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "5.4.624",
     "pptxgenjs": "4.0.1",
@@ -34,7 +38,8 @@
     "react-dom": "^19.1.0",
     "svg2pdf.js": "^2.9.0",
     "svgpath": "^2.7.2",
-    "tesseract.js": "6.0.1"
+    "tesseract.js": "6.0.1",
+    "utif": "3.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
