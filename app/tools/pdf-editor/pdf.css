@@ -1,0 +1,341 @@
+.cr-tools-content.pdfhub {
+  padding: clamp(26px, 4vw, 66px) 6% 110px;
+  --accent: var(--cr-tool-accent);
+  --border: 1px solid var(--cr-tool-line);
+  --card: var(--cr-tool-card);
+  --hint: color-mix(in srgb, var(--cr-tool-ink) 68%, var(--card));
+}
+.pdfhub .cr-tools-heading h1 {
+  margin: 0 0 12px;
+  font-size: clamp(42px, 5.7vw, 82px);
+  overflow-wrap: anywhere;
+}
+.pdfhub p,
+.pdfhub small {
+  font:
+    400 14px/1.55 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+  color: var(--hint);
+  margin: 0;
+}
+.pdfhub small {
+  font-size: 12px;
+}
+.pdfhub .pdfhero,
+.pdfhub .pdfsearch,
+.pdfhub nav,
+.pdfhub .toolbar,
+.pdfhub .pdfrow,
+.pdfhub .private,
+.pdfhub button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pdfhub .pdfhero {
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.pdfhub button,
+.pdfhub input,
+.pdfhub select,
+.pdfhub textarea,
+.pdfhub .pdfsearch {
+  background: var(--card);
+  color: inherit;
+  border: var(--border);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font:
+    500 14px/1.4 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+  max-width: 100%;
+  min-width: 0;
+}
+.pdfhub button {
+  cursor: pointer;
+  justify-content: center;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.pdfhub button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pdfhub .pdfsearch {
+  width: min(100%, 320px);
+  border-radius: 50px;
+  padding: 15px 21px;
+}
+.pdfhub .pdfsearch input {
+  width: 100%;
+  padding: 0;
+  outline: 0;
+  border: 0;
+}
+.pdfhub .pdfsearch:focus-within,
+.pdfhub :is(button, a, textarea, select, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.pdfhub .pdfsearch input:focus-visible {
+  outline: 0;
+}
+.pdfhub nav,
+.pdfhub .toolbar {
+  flex-wrap: wrap;
+  margin: 32px 0 24px;
+  gap: 7px;
+}
+.pdfhub nav button,
+.pdfhub .toolbar button {
+  border-radius: 32px;
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.pdfhub button[aria-pressed="true"] {
+  background: var(--cr-tool-ink);
+  color: var(--card);
+  border-color: transparent;
+}
+.pdfhub .pdfgroup {
+  margin-top: 42px;
+}
+.pdfhub h2,
+.pdfhub h3 {
+  font:
+    700 22px/1.2 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+  color: inherit;
+  letter-spacing: -0.04em;
+  margin: 0 0 18px;
+}
+.pdfhub h3 {
+  font-size: 18px;
+  margin: 22px 0 7px;
+}
+.pdfhub .pdfgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.pdfhub .pdfgrid a,
+.pdfhub .pdfpanel {
+  background: var(--card);
+  border: var(--border);
+  border-radius: 19px;
+  padding: clamp(17px, 1.8vw, 28px);
+  min-width: 0;
+}
+.pdfhub .pdfgrid a {
+  position: relative;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.pdfhub .pdfgrid a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px #00000008;
+}
+.pdfhub .pdfgrid a:hover,
+.pdfhub button:enabled:hover {
+  border-color: var(--accent);
+}
+.pdfhub .pdfgrid a > svg {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  color: var(--cr-tool-muted);
+}
+.pdfhub .pdfgrid a span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  aspect-ratio: 1;
+  background: #ff910019;
+  color: #ee8500;
+  border-radius: 14px;
+}
+.pdfhub .pdfgrid a:hover span {
+  background: var(--accent);
+  color: #171717;
+}
+.pdfhub fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.pdfhub .pdfwork {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: start;
+  gap: 16px;
+}
+.pdfhub .pdfpanel {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.pdfhub .pdfpanel label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pdfhub button.drop {
+  flex-direction: column;
+  width: 100%;
+  padding: 44px 14px;
+  background: #ff910008;
+  border: 1.5px dashed #ff910099;
+  border-radius: 15px;
+}
+.pdfhub .drop svg {
+  color: var(--accent);
+}
+.pdfhub .drop strong {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+}
+.pdfhub .pdfgo {
+  width: 100%;
+  background: var(--accent);
+  font-weight: 700;
+  color: #171717;
+  border-radius: 32px;
+  padding: 15px;
+}
+.pdfhub .pdfgo:enabled:hover {
+  background: #ffaa32;
+}
+.pdfhub .pdfrow {
+  margin-bottom: 5px;
+  gap: 6px;
+}
+.pdfhub .pdfrow span,
+.pdfhub .pdfrow select {
+  flex: 1;
+  min-width: 0;
+}
+.pdfhub .pdfrow button {
+  padding: 7px;
+}
+.pdfhub .private {
+  justify-content: center;
+}
+.pdfhub .toolbar {
+  margin: 0;
+}
+.pdfhub .toolbar input[type="color"] {
+  padding: 3px;
+  height: 42px;
+}
+.pdfhub .toolbar input[type="text"] {
+  flex: 1;
+  min-width: min(100%, 200px);
+}
+.pdfhub .toolbar input[type="range"] {
+  padding: 0;
+}
+.pdfhub .board {
+  background: var(--cr-tool-subtle);
+}
+.pdfhub .pager {
+  justify-content: center;
+}
+.pdfhub canvas {
+  width: min(100%, 850px);
+  margin: auto;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: 0 3px 22px #0001;
+}
+.pdfhub .again,
+.pdfhub [role="alert"] {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.pdfhub .again {
+  text-decoration: underline;
+}
+.pdfhub [role="alert"] {
+  color: #cd4a24;
+}
+@media (max-width: 1150px) {
+  .pdfhub .pdfgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .pdfhub .pdfgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pdfhub .pdfwork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdfhub .pdfsearch {
+    width: 100%;
+  }
+  .pdfhub .pdfpanel input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .cr-tools-content.pdfhub {
+    padding-inline: 4%;
+  }
+  .pdfhub nav {
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding: 5px;
+    margin: 15px -5px;
+    scrollbar-width: thin;
+  }
+  .pdfhub nav button {
+    flex: none;
+  }
+  .pdfhub .pdfgrid {
+    gap: 9px;
+  }
+  .pdfhub .pdfgrid a {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .pdfhub .pdfgrid a > svg {
+    right: 10px;
+    top: 17px;
+  }
+  .pdfhub h3 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .pdfhub .pdfgrid p {
+    font-size: 12px;
+  }
+  .pdfhub .pdfgrid a span {
+    width: 39px;
+  }
+  .pdfhub .pdfgroup {
+    margin-top: 26px;
+  }
+  .pdfhub .pdfpanel {
+    padding: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .pdfhub .pdfgrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, FileText, FilePenLine } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Tools",
   description:
-    "CreativeRizz design tools. Convert images to vectors and create branded PDF invoices.",
+    "CreativeRizz design tools. Vectorize images, create invoices and edit PDFs.",
   alternates: { canonical: "/tools" },
 };
 
@@ -66,6 +66,19 @@ export default function ToolsPage() {
             aria-hidden="true"
           />
           <h2>Invoice Generator</h2>
+        </a>
+        <a className="cr-tool-card" href="/tools/pdf-editor">
+          <ArrowUpRight
+            size={20}
+            className="cr-tool-arrow"
+            aria-hidden="true"
+          />
+          <FilePenLine
+            className="cr-vector-icon"
+            strokeWidth={0.7}
+            aria-hidden="true"
+          />
+          <h2>PDF Editor</h2>
         </a>
       </div>
     </section>

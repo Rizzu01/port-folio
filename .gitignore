@@ -27,3 +27,5 @@ pnpm-debug.log*
 # Generated vector workspace build and downloaded WASM
 /public/vector-runtime/
 /vector-tool/public/inkvec/inkvec_studio_wasm_bg.wasm
+
+/public/pdf-runtime/
