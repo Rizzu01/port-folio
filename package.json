@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm run build:pdf && npm run build:vector && next dev",
-    "build": "npm run build:pdf && npm run build:vector && next build",
+    "dev": "node image-tool/assets.mjs && npm run build:pdf && npm run build:vector && next dev",
+    "build": "node image-tool/assets.mjs && npm run build:pdf && npm run build:vector && next build",
     "start": "next start",
     "lint": "eslint",
     "build:vector": "node vector-tool/fetch-wasm.mjs && vite build --config vector-tool/vite.config.mjs",
@@ -12,12 +12,15 @@
     "build:pdf": "node pdf-tool/build.mjs"
   },
   "dependencies": {
+    "@mediapipe/face_detection": "0.4.1646425229",
+    "@mediapipe/selfie_segmentation": "0.1.1675465747",
     "@neslinesli93/qpdf-wasm": "0.3.1",
     "@tesseract.js-data/eng": "1.0.0",
     "@vercel/analytics": "^1.5.0",
     "docx": "9.23.0",
     "exceljs": "4.4.0",
     "fflate": "0.8.4",
+    "gifenc": "1.0.3",
     "gsap": "^3.13.0",
     "htmlparser2": "12.0.0",
     "jspdf": "^4.2.1",

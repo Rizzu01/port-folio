@@ -1,0 +1,95 @@
+.imgstudio .empty {
+  margin: auto;
+  width: min(760px, 100%);
+}
+.imgstudio .empty .drop {
+  min-height: 320px;
+}
+.imgstudio .imgwork {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.imgstudio .stage {
+  position: sticky;
+  top: 84px;
+}
+.imgstudio .mat {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  background: repeating-conic-gradient(#ededed 0 25%, #fafafa 0 50%) 0/20px 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+.imgstudio .mat canvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 58vh;
+  touch-action: auto;
+  cursor: default;
+}
+.imgstudio .mat .active {
+  touch-action: none;
+  cursor: crosshair;
+}
+.imgstudio input {
+  width: 100%;
+}
+.imgstudio input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+}
+.imgstudio input[type="color"] {
+  height: 42px;
+  padding: 4px;
+}
+.imgstudio .options .drop {
+  padding: 12px;
+}
+.imgstudio .options .drop strong {
+  font-size: 14px;
+}
+.imgstudio .options .drop svg {
+  display: none;
+}
+.imgstudio .options label.tick {
+  display: flex;
+  align-items: center;
+}
+.imgstudio .tick input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.imgstudio .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.imgstudio .pair label {
+  min-width: 0;
+}
+.imgstudio .pdfrow {
+  font-size: 13px;
+}
+.imgstudio .pdfrow strong {
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .imgstudio .imgwork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .imgstudio .stage {
+    position: static;
+  }
+  .imgstudio .mat canvas {
+    max-height: 42vh;
+  }
+  .imgstudio .toolbar button {
+    padding: 8px 10px;
+  }
+}

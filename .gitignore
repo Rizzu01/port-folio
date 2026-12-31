@@ -29,3 +29,4 @@ pnpm-debug.log*
 /vector-tool/public/inkvec/inkvec_studio_wasm_bg.wasm
 
 /public/pdf-runtime/
+/public/image-runtime/

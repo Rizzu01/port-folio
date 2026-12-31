@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/tools/image-to-vector", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/tools/invoice-generator", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/tools/pdf-editor", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/tools/image-editor", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/work", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/ui-ux-design", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/graphic-design", priority: 0.8, changeFrequency: "monthly" as const },
