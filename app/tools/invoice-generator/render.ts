@@ -49,6 +49,7 @@ export function draw(
     width: number,
     bold = false,
     right = false,
+    color = ink,
   ) {
     c.font =
       (bold ? "700 " : "400 ") +
@@ -56,7 +57,7 @@ export function draw(
       "px " +
       getComputedStyle(document.body).fontFamily;
     c.textAlign = right ? "right" : "left";
-    c.fillStyle = ink;
+    c.fillStyle = color;
     c.fillText(value, x, top, width);
   }
   function bar(top: number, h: number) {
@@ -121,46 +122,58 @@ export function draw(
     label("Subtotal", 900, y + 32, 23, 169, true, true);
     y += 78;
   }
+  function contactLabel(value?: string) {
+    if (value?.includes("@")) return "Email";
+    return value && /^[+()\d.\s-]+$/.test(value) ? "Phone" : "Contact";
+  }
+
+  function details(fields: [string, string | undefined][], right = false) {
+    const x = right ? 906 : 94;
+    const width = 385;
+    let top = 319;
+    for (const [i, [title, value]] of fields.entries()) {
+      if (!value?.trim()) continue;
+      label(title, x, top, 18, width, true, right, "#625e58");
+      top += 28;
+      const size = i === 0 ? 28 : 22;
+      for (const line of wrap(value, width, size, i === 0)) {
+        label(line, x, top, size, width, i === 0, right);
+        top += size + 5;
+      }
+      top += 12;
+    }
+    return top;
+  }
+
   start();
-  y = 272;
-  label("Billed to", 94, y, 25, 360, true);
-  let left = y + 45;
-  for (const part of [
-    f.client || "Client name",
-    f.company,
-    f.address,
-    f.contact,
-  ].filter(Boolean)) {
-    for (const line of wrap(part, 365, 23)) {
-      label(line, 94, left, 23, 365);
-      left += 32;
-    }
-  }
-  let right = y;
+  label("Billed to", 94, 246, 26, 385, true);
+  label("Billed by", 906, 246, 26, 385, true, true);
   if (logo) {
-    const ratio = Math.min(370 / logo.width, 125 / logo.height);
-    c!.drawImage(
-      logo,
-      906 - logo.width * ratio,
-      right - 14,
-      logo.width * ratio,
-      logo.height * ratio,
-    );
-    right += logo.height * ratio + 22;
+    const ratio = Math.min(220 / logo.width, 85 / logo.height);
+    const width = logo.width * ratio;
+    const height = logo.height * ratio;
+    c!.drawImage(logo, 763 - width, 246 - height / 2, width, height);
   }
-  const size = logo ? 31 : f.business?.length > 30 ? 38 : 54;
-  for (const line of wrap(f.business || "Your business", 415, size, true)) {
-    label(line, 906, right + size / 3, size, 415, true, true);
-    right += size * 1.08;
+  for (const x of [94, 521]) {
+    c!.fillStyle = accent;
+    c!.fillRect(x, 291, 385, 3);
   }
-  right += 12;
-  for (const part of [f.sender, f.location, f.email].filter(Boolean)) {
-    for (const line of wrap(part, 410, 21)) {
-      label(line, 906, right, 21, 410, false, true);
-      right += 29;
-    }
-  }
-  y = Math.max(560, left + 70, right + 70);
+  const left = details([
+    ["Client name", f.client || "—"],
+    ["Company name", f.company],
+    ["Address", f.address],
+    [contactLabel(f.contact), f.contact],
+  ]);
+  const right = details(
+    [
+      ["Business name", f.business || "—"],
+      ["Contact name", f.sender],
+      ["Address", f.location],
+      [contactLabel(f.email), f.email],
+    ],
+    true,
+  );
+  y = Math.max(510, left + 24, right + 24);
   if (y > 1180) start();
   header();
   for (const row of rows) {
