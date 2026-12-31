@@ -1,0 +1,239 @@
+.cr-tools-content.invoice {
+  padding: 42px 5% 80px;
+}
+.invoice .cr-tools-heading h1 {
+  font-size: clamp(39px, 5vw, 68px);
+  margin-bottom: 36px;
+}
+.invoice form {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.85fr) minmax(0, 1.15fr);
+  gap: 3%;
+  align-items: start;
+}
+.invoice .fields,
+.invoice label,
+.invoice .summary {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.invoice .fields {
+  gap: 16px;
+}
+.invoice .fields section,
+.invoice aside {
+  background: var(--cr-tool-card);
+  border: 1px solid var(--cr-tool-line);
+  padding: clamp(16px, 2vw, 30px);
+  border-radius: 20px;
+}
+.invoice .fields section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+.invoice h2,
+.invoice .wide {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.invoice h2 {
+  font:
+    700 20px/1.2 var(--font-dm-sans),
+    Arial,
+    sans-serif;
+  margin: 0 0 4px;
+  letter-spacing: -0.04em;
+}
+.invoice label,
+.invoice small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.invoice small {
+  color: var(--cr-tool-muted);
+}
+.invoice input,
+.invoice textarea,
+.invoice select,
+.invoice button {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: var(--cr-tool-card);
+  padding: 12px;
+  border: 1px solid var(--cr-tool-line);
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.invoice input,
+.invoice textarea,
+.invoice select {
+  background: var(--cr-tool-subtle);
+  color-scheme: light;
+}
+html[data-theme="dark"] .invoice :is(input, textarea, select) {
+  color-scheme: dark;
+}
+.invoice textarea {
+  resize: vertical;
+}
+.invoice :focus-visible {
+  outline: 2px solid var(--cr-tool-accent);
+  outline-offset: 2px;
+}
+.invoice button,
+.invoice .upload,
+.invoice .actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.invoice button {
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+.invoice button:hover {
+  border-color: var(--cr-tool-accent);
+}
+.invoice button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.invoice .upload {
+  flex-wrap: wrap;
+}
+.invoice .upload button,
+.invoice .bottom button {
+  width: auto;
+}
+.invoice .line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24% 18% 40px;
+  align-items: end;
+  gap: 8px;
+}
+.invoice .line input {
+  padding-inline: 8px;
+}
+.invoice .line button {
+  padding: 12px 0;
+}
+.invoice .summary {
+  align-self: end;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.invoice aside {
+  position: sticky;
+  top: 85px;
+  padding: 0;
+  overflow: hidden;
+}
+.invoice .actions {
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+.invoice .actions span {
+  background: var(--cr-tool-subtle);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.invoice .paper {
+  padding: 20px;
+  background: var(--cr-tool-subtle);
+  max-height: calc(100dvh - 270px);
+  min-height: 260px;
+  overflow: auto;
+}
+.invoice canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 3px 12px #0001;
+}
+.invoice canvas + canvas {
+  margin-top: 16px;
+}
+.invoice .bottom button {
+  border: 0;
+  border-radius: 36px;
+  padding-inline: 20px;
+  background: var(--cr-tool-accent);
+  color: #171717;
+  white-space: nowrap;
+}
+.invoice .bottom button:hover {
+  background: #ffa327;
+}
+.invoice .mobile {
+  display: none;
+}
+.invoice [role="alert"] {
+  margin: 10px 20px 18px;
+}
+@media (max-width: 900px) {
+  .invoice form {
+    display: block;
+    scroll-margin-top: 90px;
+  }
+  .invoice aside {
+    position: static;
+    margin-top: 18px;
+    scroll-margin-top: 90px;
+  }
+  .invoice .paper {
+    max-height: none;
+    padding: 10px;
+  }
+  .invoice .mobile {
+    display: block;
+    text-decoration: underline;
+  }
+  .invoice .bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 15;
+    background: var(--cr-tool-card);
+    border-top: 1px solid var(--cr-tool-line);
+    font-size: 13px;
+    padding: 12px 3% calc(12px + env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+  }
+  .invoice .bottom button {
+    font-size: 13px;
+    padding: 11px;
+  }
+  .invoice input,
+  .invoice select,
+  .invoice textarea {
+    font-size: 16px;
+    padding: 10px 6px;
+  }
+  .invoice .line {
+    grid-template-columns: 1fr 28% 40px;
+  }
+  .invoice .line label:first-child {
+    grid-column: 1/-1;
+  }
+  .cr-tools-content.invoice {
+    padding: 28px 4% 140px;
+  }
+}
+.invoice input,
+.invoice textarea,
+.invoice button {
+  scroll-margin-block: 115px;
+}
+@media (min-width: 901px) {
+  .invoice .paper canvas {
+    max-width: max(390px, calc((100dvh - 320px) * 0.707));
+    margin-inline: auto;
+  }
+}
